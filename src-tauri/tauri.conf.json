@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Snap",
+  "version": "0.1.0",
+  "identifier": "com.snap.widget",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Snap",
+        "width": 360,
+        "height": 480,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": false,
+        "acceptFirstMouse": true,
+        "x": 50,
+        "y": 50,
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": null,
+      "dangerousDisableAssetCspModification": true,
+      "capabilities": [
+        {
+          "identifier": "snap-caps",
+          "description": "snap permissions",
+          "windows": ["main"],
+          "permissions": [
+            "core:default",
+            "notification:default",
+            "notification:allow-is-permission-granted",
+            "notification:allow-request-permission",
+            "notification:allow-notify",
+            "fs:default",
+            "fs:allow-app-read-recursive",
+            "fs:allow-app-write-recursive",
+            "fs:create-app-specific-dirs",
+            "fs:read-files",
+            "fs:scope-home-recursive",
+            "dialog:default",
+            "dialog:allow-open"
+          ]
+        }
+      ]
+    },
+    "macOSPrivateApi": true
+  },
+  "plugins": {
+    "deep-link": {
+      "mobile": [],
+      "desktop": {
+        "schemes": ["snap"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}
